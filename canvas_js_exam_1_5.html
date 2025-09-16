@@ -1,0 +1,141 @@
+<!DOCTYPE html> <!--html start-->
+<html lang="en"> <!--english-->
+<head>
+    <meta charset="UTF-8"> <!--한국어 사용-->>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>     <!--화면에 맞게 웹페이지 조절함-->>
+    <title>Web Animation(canvas_js_css)[1단원-1]</title>    <!--title 정함-->
+    <style>    
+        body {
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            font-family: sans-serif;
+        }
+        #canvas {
+            background: #dcd7c9;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .pc-guide{
+            display: none;
+            margin-top: 10px;
+            font-size: 16px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        @media (min-width: 769px){  /*화면 설정*/
+            #canvas {
+                width: 600px;
+                height: 600px;
+            }
+
+            .pc-guide{
+                display: block;
+            }
+        }
+
+        .controls {
+            display: none;
+            margin-top: 10px;
+        }
+
+        .controls button{
+            font-size: 18px;
+            padding: 10px 20px;
+            margin: 5px
+        }
+
+        @media (max-width: 768px){
+            #canvas{
+                width: 100vw;
+                height: 100vw;
+            }
+            .controls{
+                display: block
+            }
+            .pc-guidePP{
+                display: none;
+            }
+
+        }
+    </style>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    
+    <div class = "controls">
+        <button id="leftBtn"></button>
+        <button id="rightBtn"></button>
+        <button id="upBtn"></button>
+        <button id="downBtn"></button>
+    </div>
+
+    <div>
+        <div class = "pc-guide">
+            pc에서 접속했습니다. 방향키로 이동하세요<br>
+            스마트폰에서 접속 시 보이는 버튼으로 이동하세요.
+        </div>
+    </div>
+
+    <script>
+        const drawingBoard = document.getElementById('canvas');
+        const drawingpen = drawingBoard.getContext('2d');
+
+        drawingBoard.width = drawingBoard.clientWidth;
+        drawingBoard.height = drawingBoard.clientWidth;
+
+        let x = (drawingBoard.width - 10)/2;
+        let y = (drawingBoard.height - 10)/2;
+
+        const moveAmount =5;
+
+        function moveRight(){ x = x + moveAmount;}
+        function moveLeft(){ x = x - moveAmount;}
+        function moveDown(){y = y + moveAmount;}
+        function moveUp(){y = y - moveAmount;}
+        
+        function drawHero(){
+            drawingpen.fillStyle = 'black'; 
+            drawingpen.fillRect(x, y, 10, 10);
+        }
+
+        function move_limit(){
+            if(x < 0){
+                x = 0;
+            }
+        }
+
+       function drawCoordinate(){
+            drawingpen.fillStyle = 'black';
+            drawingpen.font = '10px sans-serif';
+            drawingpen.fillText(`x: ${x} y: ${y}`, 10, 20);
+        }
+
+        function draw(){
+            drawingpen.fillText(`x: ${x} y: ${y}`, 10, 20);
+            drawingpen.clearRect(0,0,drawingBoard.width, drawingBoard.height); 
+            drawHero();
+            move_limit();
+            drawCoordinate();
+        }
+
+        setInterval(draw, 16);
+
+        document.addEventListener('keydown', (e) => {
+            switch(e.key){
+                case 'ArrowLeft' : moveLeft(); break;
+                case 'ArrowRight' : moveRight(); break;
+                case 'ArrowUp' : moveUp(); break;
+                case 'ArrowDown' : moveDown(); break;
+            }
+        });
+
+        document.getElementById('leftBtn').addEventListener('click', moveLeft);
+        document.getElementById('rightBtn').addEventListener('click', moveRight);
+        document.getElementById('upBtn').addEventListener('click', moveUp);
+        document.getElementById('downBtn').addEventListener('click', moveDown);
+    </script>
+</body>
+</html>
